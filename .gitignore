@@ -1,0 +1,35 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Private project workspaces & caches
+projects/
+cache/
+frames/
+tmp/
+
+# Media & NLE binaries
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+*.aac
+*.otio
+*.otioz
+*.drp
+
+# macOS
+.DS_Store
