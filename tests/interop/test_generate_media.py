@@ -36,14 +36,14 @@ from tests.interop.generate_media import (
     run_tool,
 )
 
-SECONDS = 5
 PLAIN, WITH_TIMECODE, PORTRAIT, ROTATED = VARIANTS
-# Every rate and every variant once, rather than the full product.
+# Every rate and every variant once, rather than the full product. Only one master is long
+# enough to reach the excluded event at frame 103; the rest stay short to keep the suite fast.
 SPECS = (
-    MasterSpec(PLAIN, RATES[0], SECONDS),
-    MasterSpec(PORTRAIT, RATES[1], SECONDS),
-    MasterSpec(WITH_TIMECODE, RATES[2], SECONDS),
-    MasterSpec(ROTATED, RATES[2], SECONDS),
+    MasterSpec(PLAIN, RATES[0], 2),
+    MasterSpec(PORTRAIT, RATES[1], 2),
+    MasterSpec(WITH_TIMECODE, RATES[2], 5),
+    MasterSpec(ROTATED, RATES[2], 2),
 )
 ROTATED_SPEC = SPECS[3]
 
@@ -172,7 +172,7 @@ def test_commands_carry_exact_rates_and_timecode() -> None:
     paths = (Path("labels.gray"), Path("audio.pcm"), Path("out.mov"))
     command = encode_command("ffmpeg", ROTATED_SPEC, *paths)
     assert command[command.index("-framerate") + 1] == "24000/1001"
-    assert command[command.index("-frames:v") + 1] == "120"
+    assert command[command.index("-frames:v") + 1] == "48"
     assert command[command.index("-timecode") + 1] == "01:00:00:00"
     assert "-timecode" not in encode_command("ffmpeg", SPECS[0], *paths)
     assert "drawtext" not in filter_graph(ROTATED_SPEC)
