@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cutc"
+version = "0.1.0"
+description = "Local-first video editing compiler that emits verified OpenTimelineIO rough cuts."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# `cutc doctor` reads these constraints from the installed metadata.
+dependencies = [
+    "pydantic>=2.7,<3",
+    "opentimelineio>=0.17,<0.19",
+    "packaging>=24,<27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "hypothesis>=6.100,<7",
+    "ruff>=0.8,<1",
+    "mypy>=1.11,<3",
+]
+
+[project.scripts]
+cutc = "cutc.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cutc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
