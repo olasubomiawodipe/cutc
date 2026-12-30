@@ -248,10 +248,17 @@ def test_manifest_records_every_cadence_classification(cadence: Cadence) -> None
     assert VideoStream.model_validate(video).cadence is cadence
 
 
-def test_manifest_requires_embedded_audio_and_unique_stream_indexes() -> None:
+def test_manifest_records_a_silent_recording_explicitly() -> None:
     payload = make_manifest().model_dump()
-    with pytest.raises(ValidationError):
-        MediaManifest.model_validate(payload | {"audio_streams": ()})
+    silent = MediaManifest.model_validate(payload | {"audio_streams": ()})
+    assert MediaManifest.model_validate_json(silent.model_dump_json()) == silent
+    del payload["audio_streams"]
+    with pytest.raises(ValidationError, match="missing"):
+        MediaManifest.model_validate(payload)
+
+
+def test_stream_indexes_are_unique() -> None:
+    payload = make_manifest().model_dump()
     stream = payload["audio_streams"][0]
     for streams in ((stream, stream), (stream | {"stream_index": 0},)):
         with pytest.raises(ValidationError, match="stream indexes"):
@@ -555,7 +562,7 @@ def manifests(draw: st.DrawFn) -> MediaManifest:
                 start_pts=draw(ticks),
                 diagnostics=draw(st.none() | diagnostics),
             )
-            for index in range(1, draw(st.integers(1, 3)) + 1)
+            for index in range(1, draw(st.integers(0, 3)) + 1)
         ),
         conform_source=draw(st.none() | mapped),
         proxy=draw(st.none() | proxies),

@@ -5,7 +5,7 @@ from fractions import Fraction
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from cutc.media import normalize_display_rotation, resolve_display_geometry
 from cutc.models import DisplayGeometry, DisplayRotation, Orientation, Rational
@@ -153,11 +153,21 @@ def test_inconsistent_geometry_is_rejected() -> None:
             DisplayGeometry.model_validate(payload | change)
 
 
-@pytest.mark.parametrize("rotation", [45, -90, 360, 90.0, False, "90"])
+@pytest.mark.parametrize(
+    "rotation", [45, -90, 360, "90", None, False, True, 0.0, 90.0, 180.0, 270.0]
+)
 def test_geometry_accepts_only_canonical_rotation(rotation: object) -> None:
     payload = DisplayGeometry.from_encoded(1080, 1080, SQUARE, 0).model_dump()
     with pytest.raises(ValidationError):
         DisplayGeometry.model_validate(payload | {"display_rotation": rotation})
+
+
+@pytest.mark.parametrize("rotation", [False, True, 0.0, 90.0, 180.0, 270.0])
+def test_display_rotation_type_itself_rejects_booleans_and_floats(rotation: object) -> None:
+    adapter: TypeAdapter[int] = TypeAdapter(DisplayRotation)
+    assert adapter.validate_python(90, strict=True) == 90
+    with pytest.raises(ValidationError, match="must be an integer"):
+        adapter.validate_python(rotation, strict=True)
 
 
 @given(rotations, st.integers(min_value=-1000, max_value=1000))

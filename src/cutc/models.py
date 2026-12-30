@@ -38,7 +38,7 @@ Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 Identifier = Annotated[str, StringConstraints(pattern=r"^\S+$")]
 Uri = Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9+.\-]*:\S")]
 Timecode = Annotated[str, StringConstraints(pattern=r"^[0-9]{2}(:[0-9]{2}){2}[:;.][0-9]{2,3}$")]
-DisplayRotation = Literal[0, 90, 180, 270]
+DisplayRotation = Annotated[Literal[0, 90, 180, 270], BeforeValidator(_require_int)]
 """Clockwise degrees that turn the encoded picture upright."""
 SchemaVersion = Annotated[Literal[1], BeforeValidator(_require_int)]
 
@@ -145,7 +145,7 @@ class DisplayGeometry(Contract):
     encoded_width: PositiveInt
     encoded_height: PositiveInt
     sample_aspect_ratio: Rational
-    display_rotation: Annotated[DisplayRotation, BeforeValidator(_require_int)]
+    display_rotation: DisplayRotation
     display_width: PositiveInt
     display_height: PositiveInt
     display_aspect_ratio: Rational
@@ -286,7 +286,8 @@ class MediaManifest(Contract):
     schema_version: SchemaVersion
     asset: AssetIdentity
     video: VideoStream
-    audio_streams: Annotated[tuple[AudioStream, ...], Field(min_length=1)]
+    audio_streams: tuple[AudioStream, ...]
+    """Empty for a silent recording; the verifier enforces V0's embedded-audio requirement."""
     conform_source: MappedAsset | None = None
     """The original recording, when ``asset`` is a CFR conform of it."""
     proxy: MappedAsset | None = None
