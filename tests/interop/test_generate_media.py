@@ -10,7 +10,7 @@ import pytest
 
 from cutc.media import resolve_display_geometry
 from cutc.models import Orientation, Rational
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.synthetic_media import (
     LABEL_HEIGHT,
     RATES,
     VARIANTS,
@@ -50,7 +50,7 @@ ROTATED_SPEC = SPECS[3]
 
 @pytest.fixture(scope="module")
 def media_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    output = tmp_path_factory.mktemp("phase1a") / "media"
+    output = tmp_path_factory.mktemp("interop") / "media"
     generate(output, SPECS)
     return output
 

@@ -1,4 +1,4 @@
-"""Generate and check the Phase 1A synthetic masters.
+"""Generate and check the synthetic masters.
 
 Run from the repository root::
 
@@ -24,7 +24,7 @@ from typing import Any
 
 from cutc.media import resolve_display_geometry
 from cutc.models import DisplayGeometry, FrameRate, Rational
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.synthetic_media import (
     CHANNELS,
     DEFAULT_SECONDS,
     LABEL_HEIGHT,
@@ -42,7 +42,7 @@ from tests.fixtures.phase1a_media import (
     sync_events,
 )
 
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[2] / "projects" / "phase1a" / "media"
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[2] / "projects" / "interop" / "media"
 INDEX_NAME = "media_index.json"
 TOOL_TIMEOUT_SECONDS = 600
 
@@ -325,7 +325,7 @@ def generate(output_dir: Path, specs: Sequence[MasterSpec]) -> MediaIndex:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m tests.interop.generate_media",
-        description="Generate the Phase 1A synthetic masters and their index.",
+        description="Generate the synthetic masters and their index.",
         allow_abbrev=False,
     )
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)

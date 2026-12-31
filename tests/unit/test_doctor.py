@@ -77,7 +77,7 @@ def assert_required_failure(report: Report, name: str) -> Check:
     return check
 
 
-def test_healthy_phase_1a_environment(tmp_path: Path) -> None:
+def test_healthy_environment(tmp_path: Path) -> None:
     report = run_doctor(make_env(tmp_path))
     assert report.ok
     for name in ("Python", "pydantic", "opentimelineio", "packaging", "OTIO adapter"):

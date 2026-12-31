@@ -12,7 +12,6 @@ from hypothesis import strategies as st
 from cutc.compiler import (
     CadenceJitterWarning,
     CompileError,
-    MarkerPlacement,
     compile_timeline,
     serialize_timeline,
     write_timeline,
@@ -25,6 +24,7 @@ from cutc.models import (
     DisplayGeometry,
     FrameInterval,
     FrameRate,
+    MarkerPlacement,
     MarkerType,
     MediaManifest,
     Provenance,
@@ -35,7 +35,7 @@ from cutc.models import (
     TimelineMarker,
     VideoStream,
 )
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.synthetic_media import (
     RATES,
     REFERENCE_CLIPS,
     SOURCE_TIMECODE,
