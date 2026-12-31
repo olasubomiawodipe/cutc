@@ -1,4 +1,4 @@
-"""Command-line entry point and Phase 1A preflight.
+"""Command-line entry point and environment preflight.
 
 Preflight is read-only: it inspects metadata, the filesystem and ``-version`` output.
 It never installs, downloads, infers or touches the network. Diagnostics report
@@ -211,9 +211,9 @@ def _check_future_package(environment: Environment, label: str, package: str) ->
     installed = environment.package_version(package)
     if installed is None:
         return _optional(
-            label, Status.WARN, "not installed; needed for transcription (later phase)"
+            label, Status.WARN, "not installed; needed for transcription (not implemented)"
         )
-    return _optional(label, Status.OK, f"{installed} installed (not exercised in Phase 1A)")
+    return _optional(label, Status.OK, f"{installed} installed (presence check only)")
 
 
 def _editorial_cli(environment: Environment) -> str:
@@ -223,8 +223,10 @@ def _editorial_cli(environment: Environment) -> str:
 def _check_editorial(environment: Environment, cli: str) -> Check:
     name = f"Editorial CLI ({cli})"
     if environment.which(cli) is None:
-        return _optional(name, Status.WARN, "not found on PATH; needed for editing (later phase)")
-    return _optional(name, Status.OK, "found on PATH (not exercised in Phase 1A)")
+        return _optional(
+            name, Status.WARN, "not found on PATH; needed for editing (not implemented)"
+        )
+    return _optional(name, Status.OK, "found on PATH (presence check only)")
 
 
 def _expand(environment: Environment, value: str) -> Path:
@@ -330,12 +332,12 @@ def render(report: Report) -> str:
     sections = (
         ("Required", [c for c in report.checks if c.required]),
         (
-            "Optional (later phases)",
+            "Optional",
             [c for c in report.checks if not c.required and c.status is not Status.OFF],
         ),
         ("Disabled", [c for c in report.checks if c.status is Status.OFF]),
     )
-    lines = ["cutc doctor: Phase 1A profile"]
+    lines = ["cutc doctor: environment check"]
     for title, checks in sections:
         if checks:
             lines += ["", title]
@@ -355,7 +357,7 @@ def _parser() -> argparse.ArgumentParser:
     doctor = commands.add_parser(
         "doctor",
         help="check the environment without changing it",
-        description="Check the Phase 1A environment. Exits nonzero if a requirement is missing.",
+        description="Check the environment. Exits nonzero if a requirement is missing.",
         epilog=f"Set {EDITORIAL_CLI_VARIABLE} to check an editorial CLI other than codex.",
         allow_abbrev=False,
     )

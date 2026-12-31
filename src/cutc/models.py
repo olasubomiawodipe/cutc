@@ -329,7 +329,7 @@ class MarkerType(StrEnum):
 
 
 class MarkerPlacement(StrEnum):
-    """The object that owns timeline markers; Phase 1A qualifies one of these."""
+    """The object that owns timeline markers; Resolve qualification selects one."""
 
     STACK = "STACK"
     TRACK = "TRACK"

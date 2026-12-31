@@ -1,6 +1,6 @@
-# Phase 1A — DaVinci Resolve Free qualification runbook
+# DaVinci Resolve Free qualification runbook
 
-This procedure shows whether DaVinci Resolve Free imports cutc's `.otio` files frame for frame. It covers the import checks in [DESIGN.md section 10](../DESIGN.md#10-phase-1a--resolve-free-qualification) and ends with a sign-off that fixes `marker_placement` and the audio transition policy for later phases.
+This procedure shows whether DaVinci Resolve Free imports cutc's `.otio` files frame for frame. It covers the import checks in section 10 of [DESIGN.md](../DESIGN.md) and ends with a sign-off that fixes `marker_placement` and the audio transition policy.
 
 Menu names follow the manual installed with Resolve 20.3. If your build differs, write down the label you used. Nothing here has been observed in Resolve yet: every expected value comes from the synthetic media and the approved timelines.
 
@@ -8,20 +8,20 @@ Menu names follow the manual installed with Resolve 20.3. If your build differs,
 
 - Record what Resolve shows, not what you expect. Every failure needs a screenshot or an export.
 - Never repair an imported timeline by hand. A relink, nudge or retime means that check failed.
-- Save evidence in `projects/phase1a/evidence/`, which Git ignores.
+- Save evidence in `projects/interop/evidence/`, which Git ignores.
 
 ## 1. Build the inputs
 
 From the repository root, with the virtual environment active:
 
 ```sh
-python -m tests.interop.generate_media    # only if projects/phase1a/media/ is missing
+python -m tests.interop.generate_media    # only if projects/interop/media/ is missing
 python -m tests.interop.build_timelines
 ```
 
 The second command must end with `31 timelines`. It reopens every file and checks it with `cutc.verify`, including the media digest. If it reports an error, stop: there is nothing to qualify.
 
-The files are in `projects/phase1a/timelines/`. `timeline_index.json` lists the expected clips, frame numbers, flashes, joins and markers for each one. The `.otio` files hold absolute media paths, so rebuild them if the repository moves.
+The files are in `projects/interop/timelines/`. `timeline_index.json` lists the expected clips, frame numbers, flashes, joins and markers for each one. The `.otio` files hold absolute media paths, so rebuild them if the repository moves.
 
 | Files, for each rate `30-1`, `24-1` and `24000-1001` | Purpose | Checks |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Each retained event is a one-frame white flash, with an impulse that starts at t
 
 In the timeline, confirm that the picture is white on exactly these frames and that each impulse starts at the left edge of its white frame. A flash or impulse anywhere else is excluded material and fails the check.
 
-Then export the audio of each `reference_` and `xf` timeline from the Deliver page: audio only, Wave, Linear PCM, 16-bit, 48 kHz, stereo, whole timeline. Leave levels, pan and normalization untouched. Save this script as `projects/phase1a/evidence/measure.py`:
+Then export the audio of each `reference_` and `xf` timeline from the Deliver page: audio only, Wave, Linear PCM, 16-bit, 48 kHz, stereo, whole timeline. Leave levels, pan and normalization untouched. Save this script as `projects/interop/evidence/measure.py`:
 
 ```python
 import struct
@@ -140,7 +140,7 @@ for name, side in sides.items():
 Run it with the samples per frame for the rate:
 
 ```sh
-python projects/phase1a/evidence/measure.py export.wav 1600
+python projects/interop/evidence/measure.py export.wav 1600
 ```
 
 | Rate | Samples per frame | Expected length |
@@ -203,7 +203,7 @@ A point marker has zero duration in the file. Resolve may show it as one frame. 
 | A09 Duration | Starts at 120 and lasts 30 frames | Collapsed or a different length | | |
 | A10 Attributes | Not a pass/fail check. Record the color and any note shown. | | | |
 
-**Decision.** Choose the placement that passes Attachment, A08 and A09 at all three rates. If both do, choose `STACK`, because the timeline root owns the markers and they do not depend on a track. If neither does, Phase 1A is blocked.
+**Decision.** Choose the placement that passes Attachment, A08 and A09 at all three rates. If both do, choose `STACK`, because the timeline root owns the markers and they do not depend on a track. If neither does, qualification is blocked.
 
 ## 9. Cold open and relinking (A12, A14)
 
@@ -258,7 +258,7 @@ The synthetic files cannot settle these DESIGN.md items. Give each a result or a
 | Required import and canvas settings | |
 | Open blockers | None / list |
 
-Phase 1A passes when A01–A09, A12, A14 and A15 pass at every listed rate, A11 passes or its fallback is recorded, every deferral is accepted, and there are no open blockers. Do not start Phase 1B before then.
+Qualification passes when A01–A09, A12, A14 and A15 pass at every listed rate, A11 passes or its fallback is recorded, every deferral is accepted, and there are no open blockers. Do not build production ingest on this interchange path before then.
 
 | Result | Name | Date |
 | --- | --- | --- |

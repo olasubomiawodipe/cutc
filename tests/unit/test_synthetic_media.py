@@ -1,4 +1,4 @@
-"""Phase 1A master definitions: event placement, coordinates, samples and labels."""
+"""Synthetic master definitions: event placement, coordinates, samples and labels."""
 
 import struct
 from fractions import Fraction
@@ -7,7 +7,7 @@ from itertools import pairwise
 import pytest
 
 from cutc.models import FrameRate, Orientation, t_ms
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.synthetic_media import (
     IMPULSE_PEAK,
     IMPULSE_SAMPLES,
     RATES,

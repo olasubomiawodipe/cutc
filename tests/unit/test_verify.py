@@ -22,7 +22,7 @@ from cutc.models import (
 )
 from cutc.verify import FindingCode as Code
 from cutc.verify import VerificationReport, verify_timeline
-from tests.fixtures.phase1a_media import RATES, SOURCE_TIMECODE
+from tests.fixtures.synthetic_media import RATES, SOURCE_TIMECODE
 from tests.unit.test_compiler import (
     MARKERS,
     OTHER,

@@ -8,7 +8,8 @@ import opentimelineio as otio
 import pytest
 
 from cutc.models import FrameInterval, MarkerPlacement
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.interop_timelines import RELINK_PATH, TimelineIndex, frame_timecode
+from tests.fixtures.synthetic_media import (
     RATES,
     REFERENCE_CLIPS,
     MasterEntry,
@@ -17,7 +18,6 @@ from tests.fixtures.phase1a_media import (
     master_specs,
     sync_events,
 )
-from tests.fixtures.phase1a_timelines import RELINK_PATH, TimelineIndex, frame_timecode
 from tests.interop import build_timelines
 from tests.interop.build_timelines import INDEX_NAME, BuildError, build, main
 from tests.interop.generate_media import INDEX_NAME as MEDIA_INDEX_NAME

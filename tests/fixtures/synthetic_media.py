@@ -1,4 +1,4 @@
-"""Definitions of the Phase 1A synthetic masters (DESIGN.md section 10).
+"""Definitions of the synthetic masters (DESIGN.md section 10).
 
 Everything here is pure: frame positions, label rasters, PCM samples and the index schema.
 ``tests.interop.generate_media`` turns these definitions into files with FFmpeg.

@@ -32,7 +32,7 @@ def test_usage_errors(argv: list[str], tmp_path: Path) -> None:
 def test_healthy_doctor_exits_zero(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["doctor"], environment=make_env(tmp_path)) == 0
     out = capsys.readouterr().out
-    for text in ("Required", "Optional", "Disabled", "warning", "Phase 1A"):
+    for text in ("Required", "Optional", "Disabled", "warning", "environment check"):
         assert text in out
 
 

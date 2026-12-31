@@ -35,7 +35,7 @@ from cutc.models import (
     TimelineMarker,
     VideoStream,
 )
-from tests.fixtures.phase1a_media import (
+from tests.fixtures.synthetic_media import (
     RATES,
     REFERENCE_CLIPS,
     SOURCE_TIMECODE,

@@ -1,4 +1,4 @@
-"""Definitions of the Phase 1A qualification timelines (DESIGN.md section 10).
+"""Definitions of the Resolve qualification timelines (DESIGN.md section 10).
 
 Everything here is pure: hand-authored manifests, resolved timelines and the observations to
 expect in Resolve. ``tests.interop.build_timelines`` compiles and verifies them on disk.
@@ -35,7 +35,7 @@ from cutc.models import (
     TimelineMarker,
     VideoStream,
 )
-from tests.fixtures.phase1a_media import RATES, REFERENCE_CLIPS, MasterEntry
+from tests.fixtures.synthetic_media import RATES, REFERENCE_CLIPS, MasterEntry
 
 RELINK_PATH = "relink é test/landscape master é.mov"
 """A copy whose directory and filename contain spaces and Unicode (check A14)."""
@@ -187,8 +187,8 @@ def resolved_timeline(
             )
         )
         position += source.duration
-    # Provenance needs a digest, but the canonical manifest bytes are not defined until
-    # Phase 1B. This one is only stable enough to tie the qualification files together.
+    # Provenance needs a digest, but the canonical manifest bytes are not defined
+    # yet. This one is only stable enough to tie the qualification files together.
     digest = hashlib.sha256(manifest.model_dump_json().encode()).hexdigest()
     return ResolvedTimeline(
         schema_version=1,
@@ -203,7 +203,7 @@ def resolved_timeline(
 
 
 def qualification_cases(manifests: dict[str, MediaManifest]) -> Iterator[QualificationCase]:
-    """The Phase 1A matrix over manifests keyed by master ID.
+    """The qualification matrix over manifests keyed by master ID.
 
     Each case varies one thing from the plain reference sequence at its rate.
     """

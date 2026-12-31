@@ -1,4 +1,4 @@
-"""Build and verify the Phase 1A Resolve qualification timelines.
+"""Build and verify the Resolve qualification timelines.
 
 Run from the repository root, after ``tests.interop.generate_media``::
 
@@ -21,8 +21,7 @@ from pydantic import ValidationError
 
 from cutc.compiler import CompileError, compile_timeline, write_timeline
 from cutc.verify import verify_timeline
-from tests.fixtures.phase1a_media import MediaIndex
-from tests.fixtures.phase1a_timelines import (
+from tests.fixtures.interop_timelines import (
     ExpectedTimeline,
     QualificationCase,
     TimelineIndex,
@@ -30,6 +29,7 @@ from tests.fixtures.phase1a_timelines import (
     master_manifest,
     qualification_cases,
 )
+from tests.fixtures.synthetic_media import MediaIndex
 from tests.interop.generate_media import DEFAULT_OUTPUT_DIR as DEFAULT_MEDIA_DIR
 from tests.interop.generate_media import INDEX_NAME as MEDIA_INDEX_NAME
 
@@ -113,7 +113,7 @@ def build(media_dir: Path, output_dir: Path) -> TimelineIndex:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m tests.interop.build_timelines",
-        description="Build and verify the Phase 1A Resolve qualification timelines.",
+        description="Build and verify the Resolve qualification timelines.",
         allow_abbrev=False,
     )
     parser.add_argument("--media-dir", type=Path, default=DEFAULT_MEDIA_DIR)

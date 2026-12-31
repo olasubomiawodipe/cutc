@@ -8,8 +8,8 @@ import pytest
 from cutc.compiler import compile_timeline, write_timeline
 from cutc.models import AudioTransition, FrameInterval, MarkerPlacement, MarkerType, TimelineMarker
 from cutc.verify import FindingCode, verify_timeline
-from tests.fixtures.phase1a_media import RATES, VARIANTS, MasterSpec
-from tests.fixtures.phase1a_timelines import master_manifest, resolved_timeline
+from tests.fixtures.interop_timelines import master_manifest, resolved_timeline
+from tests.fixtures.synthetic_media import RATES, VARIANTS, MasterSpec
 from tests.interop.build_timelines import read_media_index
 from tests.interop.generate_media import find_tool, generate, run_tool
 

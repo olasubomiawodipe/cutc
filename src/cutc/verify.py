@@ -4,7 +4,7 @@ The file is read from disk as plain JSON and every coordinate is recomputed here
 ``ResolvedTimeline`` and ``MediaManifest``. Nothing is imported from ``cutc.compiler``, so a
 defect there cannot hide itself. OpenTimelineIO is used only to confirm that the file loads.
 
-Checks needing speech or editorial evidence belong to later phases.
+Checks needing speech or editorial evidence are not implemented here.
 """
 
 import hashlib
