@@ -139,7 +139,8 @@ class Orientation(StrEnum):
 class DisplayGeometry(Contract):
     """Encoded raster and the upright picture it displays as.
 
-    Non-square pixels scale the encoded width, rounded half up, before rotation.
+    Non-square pixels scale the encoded width before rotation, rounded half up to at least
+    one pixel. The display aspect ratio stays exact.
     """
 
     encoded_width: PositiveInt
@@ -197,7 +198,7 @@ def _derive_display(
     encoded_width: int, encoded_height: int, sar: Rational, rotation: DisplayRotation
 ) -> tuple[int, int, Rational]:
     scaled = encoded_width * sar.numerator
-    width = _round_half_up(scaled, sar.denominator)
+    width = max(1, _round_half_up(scaled, sar.denominator))
     aspect = Rational.from_ratio(scaled, encoded_height * sar.denominator)
     if rotation in (90, 270):
         inverse = Rational(numerator=aspect.denominator, denominator=aspect.numerator)

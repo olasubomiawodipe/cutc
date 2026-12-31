@@ -137,9 +137,30 @@ def test_scaled_width_rounds_halves_up(width: int, expected: int) -> None:
     assert DisplayGeometry.from_encoded(width, 10, sar, 0).display_width == expected
 
 
-def test_display_width_cannot_round_to_zero() -> None:
-    with pytest.raises(ValidationError):
-        DisplayGeometry.from_encoded(1, 10, Rational(numerator=1, denominator=3), 0)
+@pytest.mark.parametrize(
+    ("encoded", "sar", "upright"),
+    [
+        ((1, 1), (100, 201), (1, 1)),  # 0.4975 rounds to zero without the minimum
+        ((1, 10), (1, 3), (1, 10)),
+        ((3, 1), (1, 100), (1, 1)),
+        ((1, 1), (201, 100), (2, 1)),  # height is never scaled, so it stays one pixel
+        ((1, 1), (1, 2), (1, 1)),  # an exact half already rounds up
+    ],
+)
+@pytest.mark.parametrize("rotation", list(MATRICES))
+def test_display_dimensions_never_round_to_zero(
+    encoded: tuple[int, int],
+    sar: tuple[int, int],
+    upright: tuple[int, int],
+    rotation: DisplayRotation,
+) -> None:
+    geometry = DisplayGeometry.from_encoded(*encoded, Rational.from_ratio(*sar), rotation)
+    turned = rotation in (90, 270)
+    expected = upright[::-1] if turned else upright
+    assert (geometry.display_width, geometry.display_height) == expected
+    # The minimum applies to pixels only; the recorded aspect stays exact.
+    aspect = Fraction(*encoded) * Fraction(*sar)
+    assert geometry.display_aspect_ratio.as_fraction() == (1 / aspect if turned else aspect)
 
 
 def test_inconsistent_geometry_is_rejected() -> None:
