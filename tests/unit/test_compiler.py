@@ -12,7 +12,6 @@ from hypothesis import strategies as st
 from cutc.compiler import (
     CadenceJitterWarning,
     CompileError,
-    MarkerPlacement,
     compile_timeline,
     serialize_timeline,
     write_timeline,
@@ -25,6 +24,7 @@ from cutc.models import (
     DisplayGeometry,
     FrameInterval,
     FrameRate,
+    MarkerPlacement,
     MarkerType,
     MediaManifest,
     Provenance,

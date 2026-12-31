@@ -10,7 +10,6 @@ the independent verifier.
 import os
 import tempfile
 import warnings
-from enum import StrEnum
 from math import ceil
 from pathlib import Path
 
@@ -21,6 +20,7 @@ from cutc.models import (
     Cadence,
     FrameInterval,
     FrameRate,
+    MarkerPlacement,
     MarkerType,
     MediaManifest,
     ResolvedClip,
@@ -45,14 +45,6 @@ class CompileError(ValueError):
 
 class CadenceJitterWarning(UserWarning):
     """The master's timestamps deviate from its frame lattice within tolerance."""
-
-
-class MarkerPlacement(StrEnum):
-    """The object that owns timeline markers; Phase 1A qualifies one of these."""
-
-    STACK = "STACK"
-    TRACK = "TRACK"
-    """The V1 track."""
 
 
 def compile_timeline(

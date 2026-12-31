@@ -328,6 +328,14 @@ class MarkerType(StrEnum):
     AUDIO = "AUDIO"
 
 
+class MarkerPlacement(StrEnum):
+    """The object that owns timeline markers; Phase 1A qualifies one of these."""
+
+    STACK = "STACK"
+    TRACK = "TRACK"
+    """The V1 track."""
+
+
 class ResolvedClip(Contract):
     """A selection's master source frames and their place in the record."""
 
